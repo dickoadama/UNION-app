@@ -1,0 +1,283 @@
+/* Styles personnalisés pour l'application UNION */
+
+/* Personnalisation de la navigation */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Personnalisation des cartes avec animations */
+.animated-card {
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 8px; /* Réduction de l'arrondi */
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Ombre réduite */
+    background: rgba(255, 255, 255, 0.7); /* Transparence accrue */
+}
+
+.animated-card:hover {
+    transform: translateY(-1px); /* Réduction de l'effet de survol */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12); /* Ombre au survol réduite */
+}
+/* Personnalisation des boutons avec animations */
+.btn-animated {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    margin: 10px;
+}
+
+.btn-animated:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-animated:active {
+    transform: translateY(-1px);
+}
+
+/* Personnalisation des sections avec défilement */
+.scroll-section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scroll-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Personnalisation du conteneur plein écran */
+.fullscreen-container {
+    width: 100vw;
+    min-height: 60vh; /* Réduction supplémentaire de la hauteur */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Alignement en haut */
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 10px; /* Réduction du padding */
+    box-sizing: border-box;
+    margin: 10px auto; /* Réduction des marges */
+}
+
+/* Personnalisation de la section d'accueil */
+.welcome-section {
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+    padding: 15px; /* Réduction supplémentaire du padding */
+    background: rgba(255, 255, 255, 0.6); /* Transparence accrue */
+    border-radius: 10px; /* Réduction de l'arrondi */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); /* Ombre réduite */
+    backdrop-filter: blur(3px); /* Flou réduit */
+}
+
+.welcome-section h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.welcome-section p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #666;
+}
+
+/* Personnalisation des effets de fond */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/backgrounds/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+/* Personnalisation de la navbar au scroll */
+.navbar.scrolled {
+    background-color: rgba(0, 0, 0, 0.9) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .welcome-section h1 {
+        font-size: 2rem;
+    }
+    
+    .welcome-section p {
+        font-size: 1rem;
+    }
+    
+    .fullscreen-container {
+        padding: 10px;
+    }
+    
+    .welcome-section {
+        padding: 20px;
+    }
+}
+
+/* Menu latéral */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px; /* Caché par défaut */
+    width: 250px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+    transition: left 0.3s ease;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.sidebar.open {
+    left: 0; /* Visible */
+}
+
+.sidebar-header {
+    padding: 20px;
+    background: #343a40;
+    color: white;
+    text-align: center;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu li {
+    border-bottom: 1px solid #eee;
+}
+
+.sidebar-menu a {
+    display: block;
+    padding: 15px 20px;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.sidebar-menu a:hover {
+    background: #f8f9fa;
+}
+
+/* Bouton menu hamburger */
+.menu-toggle {
+    position: fixed;
+    top: 80px;
+    left: 20px;
+    background: #343a40;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 1001;
+    font-size: 1.2rem;
+}
+
+/* Bouton Back */
+.back-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #343a40;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    z-index: 1001;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Blog flottant */
+.floating-blog {
+    position: fixed;
+    bottom: 90px; /* Au-dessus du bouton Back */
+    right: 20px;
+    width: 300px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    display: none; /* Caché par défaut */
+}
+
+.floating-blog.open {
+    display: block;
+}
+
+.blog-header {
+    padding: 15px;
+    background: #343a40;
+    color: white;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.blog-content {
+    padding: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.blog-toggle {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    z-index: 1001;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Overlay pour fermer les éléments */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+}
+
+.overlay.open {
+    display: block;
+}
